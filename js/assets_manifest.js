@@ -1,9 +1,9 @@
 ﻿window.ASSET_FILES = [
 'assets/bg_art.mov',
-'assets/bg_bonus_big.mov',
-'assets/bg_bonus_pbig.mov',
+'assets/bg_bonus_big.mp4',
+'assets/bg_bonus_pbig.mp4',
 'assets/bg_bonus_reg.mov',
-'assets/bg_bonus_sbig.mov',
+'assets/bg_bonus_sbig.mp4',
 'assets/bg_capitol.jpeg',
 'assets/bg_cz.mp4',
 'assets/bg_desert.jpeg',
