@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>パチスロ やきとり軍 (z88s)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- DEV専用ツールバー（PRODモード時は自動非表示） -->
+    <header id="devToolbar" class="w-full max-w-[460px] mb-2 flex flex-wrap items-center justify-between gap-1.5">
+        <div class="flex flex-wrap items-center gap-1">
+            <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[10px] font-black">DEV / PHASE 2</span>
+            <select id="settingSelect" class="bg-slate-900 border border-slate-600 rounded-lg px-1.5 py-1 text-[11px] font-bold text-amber-300">
+                <option value="1">設定1</option><option value="2">設定2</option><option value="3">設定3</option>
+                <option value="4">設定4</option><option value="5">設定5</option><option value="6" selected>設定6</option>
+            </select>
+            <label class="cursor-pointer px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-black shadow">
+                📁フォルダ読込<input type="file" id="folderFileInput" webkitdirectory directory multiple class="hidden">
+            </label>
+            <label class="cursor-pointer px-1.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-400/60 text-[10px] font-bold text-amber-200">
+                📄個別<input type="file" id="batchFileInput" accept="image/*,video/*,audio/*" multiple class="hidden">
+            </label>
+            <label class="cursor-pointer px-1.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] font-bold text-sky-200">
+                🖼️筐体<input type="file" id="skinFileInput" accept="image/*" class="hidden">
+            </label>
+            <button type="button" id="clearSkinBtn" class="hidden px-1.5 py-1 rounded-lg bg-rose-900/80 border border-rose-500/60 text-[10px] font-bold text-rose-100">✕</button>
+            <button type="button" id="clearMediaBtn" class="px-1.5 py-1 rounded-lg bg-rose-950/90 hover:bg-rose-900 border border-rose-500/60 text-[10px] font-bold text-rose-200">全解除</button>
+        </div>
+        <div class="flex items-center gap-1">
+            <button type="button" id="diagBtn" class="px-2 py-1 rounded-lg bg-emerald-900/90 border border-emerald-400/70 text-[10px] font-black text-emerald-200">✅ 診断</button>
+            <button type="button" id="autoBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] font-bold text-slate-200">⚡ AUTO</button>
+            <button type="button" id="muteBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px]">🔊</button>
+        </div>
+    </header>
+
+    <!-- データカウンター ＆ ステータス -->
+    <section class="w-full max-w-[460px] mb-2 rounded-xl bg-slate-900/95 border border-slate-700 p-2 shadow-lg">
+        <div class="grid grid-cols-5 gap-1 text-center">
+            <div class="bg-slate-950/90 rounded-lg py-1 border border-slate-800"><div class="text-[9px] text-rose-300 font-bold">BIG</div><div id="dispBig" class="seg-val text-sm font-black text-rose-400">0</div></div>
+            <div class="bg-slate-950/90 rounded-lg py-1 border border-slate-800"><div class="text-[9px] text-amber-300 font-bold">REG(異色)</div><div id="dispReg" class="seg-val text-sm font-black text-amber-400">0</div></div>
+            <div class="bg-slate-950/90 rounded-lg py-1 border border-slate-800"><div class="text-[9px] text-sky-300 font-bold">GAMES</div><div id="dispGames" class="seg-val text-sm font-black text-sky-400">0</div></div>
+            <div class="bg-slate-950/90 rounded-lg py-1 border border-slate-800"><div class="text-[9px] text-yellow-300 font-bold">MEDALS</div><div id="dispMedals" class="seg-val text-sm font-black text-yellow-300">300</div></div>
+            <div class="bg-slate-950/90 rounded-lg py-1 border border-slate-800"><div class="text-[9px] text-emerald-300 font-bold">PAYOUT</div><div id="dispPayout" class="seg-val text-sm font-black text-emerald-400">0</div></div>
+        </div>
+        <div id="statusBar" class="mt-1.5 flex items-center justify-between gap-2 bg-slate-950/80 rounded-lg px-2.5 py-1 border border-slate-800">
+            <span id="stageLamp" class="text-[10px] font-black text-emerald-300 shrink-0">🌲 郊外ステージ（通常）</span>
+            <span id="waitLamp" class="hidden px-1.5 py-0.5 rounded-full bg-amber-950 border border-amber-400 text-[9px] font-black text-amber-200 shrink-0">⏱️ WAIT</span>
+            <span id="statusMsg" class="text-[11px] font-bold text-amber-200 truncate text-right">レバーON (Space) でスタート！</span>
+        </div>
+    </section>
+
+    <!-- 筐体本体 -->
+    <main id="cabinetWrapper">
+        <div class="side-led left"></div><div class="side-led right"></div>
+        <div id="topTitleBanner">
+            <div class="text-center leading-tight">
+                <div class="text-[10px] font-black tracking-widest text-yellow-200">ALLIANCE z88s</div>
+                <div class="text-sm font-black text-white drop-shadow">パチスロ やきとり軍</div>
+            </div>
+        </div>
+
+        <!-- 液晶エリア（全演出レイヤー統合・フォルダD&D対応） -->
+        <div id="lcdArea">
+            <div id="lcdBgLayer"></div>
+            <div id="lcdResidentLayer"></div>
+            <div id="lcdThumbLayer" class="hidden"></div>
+            <div id="lcdBonusEventLayer"></div>
+            <div id="lcdEventLayer"></div>
+            <div id="lcdMovieLayer" class="hidden"></div>
+            <div id="lcdNaviLayer" class="hidden"></div>
+            <div id="lcdHudLayer"></div>
+            <div id="lcdNoticeLayer" class="hidden"></div>
+
+            <!-- VSシャッター扉 ＆ 514丸PUSHレイヤー -->
+            <div id="lcdDoorLayer" class="hidden">
+                <div class="door-half left" id="doorLeft"></div>
+                <div class="door-half right" id="doorRight"></div>
+                <svg id="doorLightning" viewBox="0 0 1600 900" preserveAspectRatio="none">
+                    <polyline points="912,0 852,140 886,195 797,350 835,415 743,580 773,648 695,805 688,900" fill="none" stroke="#ffffff" stroke-width="11" stroke-linejoin="round" />
+                    <polyline points="912,0 852,140 886,195 797,350 835,415 743,580 773,648 695,805 688,900" fill="none" stroke="#38bdf8" stroke-width="24" stroke-linejoin="round" opacity="0.55" />
+                    <polyline points="810,350 710,312 672,340" fill="none" stroke="#fef08a" stroke-width="6" />
+                    <polyline points="825,440 935,412 980,450" fill="none" stroke="#93c5fd" stroke-width="6" />
+                </svg>
+                <div id="doorShockwave"></div>
+                <div id="doorImpactFlash"></div>
+                <div id="doorPushPrompt" class="hidden">
+                    <div class="door-push-badge text-sm">🟡 PUSH!!</div>
+                </div>
+                <div id="push514Wrap" class="hidden"></div>
+            </div>
+
+            <!-- 青7ブラックアウトプレミアレイヤー -->
+            <div id="lcdPremierLayer" class="hidden"></div>
+        </div>
+
+        <!-- 3リール -->
+        <div id="reelsArea">
+            <div class="reel-window" id="reelWin0"><div class="reel-strip" id="reelStrip0"></div></div>
+            <div class="reel-window" id="reelWin1"><div class="reel-strip" id="reelStrip1"></div></div>
+            <div class="reel-window" id="reelWin2"><div class="reel-strip" id="reelStrip2"></div></div>
+            <div id="reelFlashOverlay" class="hidden"></div>
+        </div>
+
+        <!-- 筐体LED ＆ ハードウェア操作ボタン -->
+        <div id="ledCredit" class="led-seg">CR 300</div>
+        <div id="ledPayout" class="led-seg">PAY 00</div>
+        <button type="button" id="btnBet" class="ctrl-btn btn-bet">BET</button>
+        <button type="button" id="btnPush" class="ctrl-btn btn-push">PUSH</button>
+        <button type="button" id="btnLever" class="ctrl-btn btn-lever">LEVER</button>
+        <button type="button" id="btnStop0" class="ctrl-btn btn-stop" disabled>左</button>
+        <button type="button" id="btnStop1" class="ctrl-btn btn-stop" disabled>中</button>
+        <button type="button" id="btnStop2" class="ctrl-btn btn-stop" disabled>右</button>
+        <img id="cabinetSkinImg" class="hidden" alt="筐体スキン">
+    </main>
+
+    <!-- 音量バランス ＆ ウェイト設定（本番・DEV共通で折りたたみ利用可） -->
+    <details class="w-full max-w-[460px] mt-2 rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2 text-[10px]">
+        <summary class="cursor-pointer font-black text-emerald-300 flex items-center justify-between list-none">
+            <span>🔊 音量・ウェイト設定（BGM 5% / VOICE 15% / SE 45% / 2.8s）</span>
+            <span class="text-slate-400">▼</span>
+        </summary>
+        <div class="mt-2 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+                <label class="inline-flex items-center gap-1.5 text-slate-300 font-bold cursor-pointer">
+                    <input type="checkbox" id="duckingCheck" checked class="accent-emerald-400">
+                    <span>ナビ音声時のBGMダッキング</span>
+                </label>
+                <label class="flex items-center gap-1 text-amber-200 font-bold">
+                    <span>ウェイト:</span>
+                    <select id="waitModeSelect" class="bg-slate-950 border border-amber-400/60 rounded px-1.5 py-0.5 text-[10px] text-amber-100">
+                        <option value="3500">3.5秒</option>
+                        <option value="2800" selected>2.8秒(標準)</option>
+                        <option value="1800">1.8秒(快適)</option>
+                        <option value="0">なし(0秒)</option>
+                    </select>
+                </label>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+                <label class="flex items-center gap-1 text-slate-300 font-bold">
+                    <span>BGM</span>
+                    <input type="range" id="volBgmRange" data-vol="bgm" min="0" max="100" step="5" value="5" class="w-full accent-sky-400">
+                    <span id="volBgmVal" class="font-mono text-sky-300 w-7 text-right">5%</span>
+                </label>
+                <label class="flex items-center gap-1 text-slate-300 font-bold">
+                    <span>VOICE</span>
+                    <input type="range" id="volVoiceRange" data-vol="voice" min="0" max="150" step="5" value="15" class="w-full accent-indigo-400">
+                    <span id="volVoiceVal" class="font-mono text-indigo-300 w-8 text-right">15%</span>
+                </label>
+                <label class="flex items-center gap-1 text-slate-300 font-bold">
+                    <span>SE</span>
+                    <input type="range" id="volSeRange" data-vol="se" min="0" max="150" step="5" value="45" class="w-full accent-amber-400">
+                    <span id="volSeVal" class="font-mono text-amber-300 w-7 text-right">45%</span>
+                </label>
+            </div>
+            <div id="loadedBar" class="pt-1 border-t border-slate-800 text-[10px] text-slate-400 flex flex-wrap items-center gap-1">
+                <span class="font-bold text-amber-300">読込素材:</span>
+                <span id="loadedList">未読込（📁フォルダ読込 または 液晶へフォルダD&amp;D）</span>
+            </div>
+        </div>
+    </details>
+
+    <!-- DEV専用デバッグ＆テストパネル -->
+    <section id="devForceBar" class="w-full max-w-[460px] mt-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-700 space-y-2">
+        <div>
+            <div class="text-[11px] font-black text-amber-300 mb-1">🚪 扉演出テスト</div>
+            <div id="doorTestBar" class="grid grid-cols-3 gap-1 text-[10px] font-black"></div>
+        </div>
+        <div>
+            <div class="text-[11px] font-black text-sky-300 mb-1">🗺️ ステージ強制切替</div>
+            <div id="stageBtnBar" class="grid grid-cols-3 sm:grid-cols-6 gap-1 text-[10px] font-black"></div>
+        </div>
+        <div>
+            <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-black text-amber-300">🎯 強制フラグ予約</span>
+                <span id="forceBadge" class="text-[10px] font-bold text-slate-400">予約なし</span>
+            </div>
+            <div id="forceBtnBar" class="grid grid-cols-4 sm:grid-cols-6 gap-1 text-[10px] font-black"></div>
+        </div>
+        <div>
+            <div class="text-[11px] font-black text-rose-300 mb-1">🎬 ボーナス直行 ＆ ART上乗せテスト</div>
+            <div id="directBonusBar" class="grid grid-cols-5 gap-1 text-[10px] font-black"></div>
+        </div>
+        <div>
+            <div class="text-[11px] font-black text-fuchsia-300 mb-1">🎭 演出強制テスト（通常・稽古・514扉）</div>
+            <div id="devEventTestBar" class="grid grid-cols-4 gap-1 text-[10px] font-black"></div>
+        </div>
+        <div class="text-[10px] text-slate-400 text-center">PC：Space=レバー / Z・X・C(←↓→)=停止 / Enter=PUSH</div>
+    </section>
+
+    <!-- 自動診断モーダル（DEV専用） -->
+    <div id="diagModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-3">
+        <div class="w-full max-w-md rounded-2xl bg-slate-900 border-2 border-slate-600 p-4 shadow-2xl">
+            <div class="flex items-center justify-between mb-2">
+                <h2 class="text-sm font-black text-amber-300">🧪 自動診断レポート</h2>
+                <button type="button" id="closeDiagBtn" class="px-2 py-0.5 rounded bg-slate-800 text-xs font-bold text-slate-300">✕</button>
+            </div>
+            <div id="diagList" class="space-y-1.5 text-xs max-h-72 overflow-y-auto pr-1"></div>
+            <div class="mt-3 flex justify-end">
+                <button type="button" id="rerunDiagBtn" class="px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-xs font-black text-white">🔄 再診断</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <!-- モジュール群（依存順に読み込み） -->
+    <script src="js/01_config.js"></script>
+    <script src="js/06b_talk_data.js"></script>
+    <script src="js/03_audio.js"></script>
+    <script src="js/02_media.js"></script>
+    <script src="js/04_engine.js"></script>
+    <script src="js/05_door.js"></script>
+    <script src="js/06_events.js"></script>
+    <script src="js/08_selftest.js"></script>
+    <script src="js/assets_manifest.js"></script>
+    <script src="js/07_ui.js"></script>
+</body>
+</html>
