@@ -177,6 +177,7 @@ const CONFIG = window.YSlot.CONFIG = {
         { id: 'bg_cz',            label: 'R6/覚醒BG',    match: /^bg[_-]?(cz|r6|arisa|alisa)/i },
         { id: 'intro_cz',         label: 'CZ突入動画',   match: /^intro[_-]?(cz|r6|arisa|alisa)/i },
         { id: 'bg_art',           label: 'ART BG',       match: /^bg[_-]?(art|rush|hamer)/i },
+        { id: 'hamer_rush_voice', label: 'ART突入ボイス', match: /^(hamer[_-]?rush[_-]?voice|art[_-]?voice)/i },
         { id: 'hero_train',       label: '腕立て豚',     match: /^hero[_-]?train/i },
         { id: 'hero',             label: '並走豚',       match: /^(hero|pig|buta)$/i },
         { id: 'pet_hint',         label: 'チワワ示唆',   match: /^pet[_-]?hint/i },

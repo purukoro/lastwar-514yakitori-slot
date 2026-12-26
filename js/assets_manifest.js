@@ -23,6 +23,7 @@
 'assets/get_bonus_pbig.mp4',
 'assets/get_bonus_reg.mp4',
 'assets/get_bonus_sbig.mp4',
+'assets/hamer_rush_voice.mp3',
 'assets/hero.png',
 'assets/hero_train.png',
 'assets/intro_bonus_pbig.mp4',

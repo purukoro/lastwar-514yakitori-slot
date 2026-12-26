@@ -405,6 +405,12 @@ window.YSlot.UI = (() => {
             refreshStageVisuals();
             if (res && res.nextStage === 'ART') {
                 AudioEngine.play('doorOpenWin');
+                const artVoice = MediaManager.get('hamer_rush_voice');
+                if (artVoice && artVoice.url && !AudioEngine.isMuted()) {
+                    const av = new Audio(artVoice.url);
+                    av.volume = Math.min(1, Number((document.getElementById('volVoiceRange')?.value || 15)) / 100 * 1.5);
+                    av.play().catch(() => {});
+                }
                 showToast(`👑 HAMER RUSH ${res.resumeArtG}G 突入!!`);
             }
             executeSpinNow();
