@@ -554,3 +554,78 @@ body {
     0%, 100% { filter: brightness(1.12) drop-shadow(0 0 10px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 18px rgba(244, 63, 94, 0.85)); }
     50%      { filter: brightness(1.28) drop-shadow(0 0 16px rgba(254, 240, 138, 1)) drop-shadow(0 0 28px rgba(244, 63, 94, 1)); }
 }
+
+/* =========================================================================
+   新筐体ケース（cabinet_skin.png）専用：比率・重なり順・リール＆ボタン微調整
+   ========================================================================= */
+#cabinetWrapper.has-skin {
+    aspect-ratio: 9 / 16;
+    border-radius: 0;
+}
+
+/* リール：筐体ケース(z:30)の奥(z:20)に配置し、金枠の中にピッタリ収める */
+#cabinetWrapper.has-skin #reelsArea {
+    z-index: 20;
+    padding: 2px;
+    gap: 4px;
+    border-radius: 4px;
+    background: #0b1120;
+    border: none;
+    box-shadow: inset 0 10px 16px rgba(0, 0, 0, 0.75);
+}
+
+/* ★リール内の図柄アイコンサイズ（ここでアイコンの大きさを調整できます） */
+#cabinetWrapper.has-skin .reel-cell img,
+#cabinetWrapper.has-skin .reel-cell svg {
+    width: 82%;
+    height: 82%;
+    object-fit: contain;
+}
+
+/* LED・BONUSランプ・BETボタン（スキンの奥に入れて枠内に綺麗に収める） */
+#cabinetWrapper.has-skin .led-seg {
+    z-index: 20;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+}
+#cabinetWrapper.has-skin .bonus-lamp {
+    z-index: 25;
+    border-radius: 6px;
+}
+#cabinetWrapper.has-skin #btnBet {
+    z-index: 25;
+    font-size: 10px;
+}
+
+/* PUSHボタン：筐体スキン(z:30)の奥(z:25)に埋め込み */
+#cabinetWrapper.has-skin #btnPush {
+    z-index: 25;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #090d16;
+}
+#cabinetWrapper.has-skin #btnPush.has-custom-img .custom-btn-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1.04);
+    filter: none;
+}
+
+/* カスタム画像がないボタンの見た目（BET・レバー） */
+#cabinetWrapper.has-skin .ctrl-btn:not(.has-custom-img) {
+    background: radial-gradient(circle at 35% 30%, #475569, #0f172a 75%);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    color: #f8fafc;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25), 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+#cabinetWrapper.has-skin .ctrl-btn.btn-bet:not(.has-custom-img) {
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #e2e8f0, #94a3b8);
+    color: #0f172a;
+}
+#cabinetWrapper.has-skin .ctrl-btn.btn-lever:not(.has-custom-img) {
+    color: #fde047;
+    font-size: 9px;
+}
