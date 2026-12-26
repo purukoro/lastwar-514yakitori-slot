@@ -483,3 +483,74 @@ body {
 #reelsArea.pbig-blackout .reel-cell svg {
     filter: brightness(1.22) drop-shadow(0 0 8px rgba(96, 165, 250, .95)) drop-shadow(0 0 3px rgba(255, 255, 255, .85));
 }
+
+/* =========================================================================
+   BONUS告知ランプ（GOGOランプ風：普段は消灯 → 内部確定で発光）
+   ========================================================================= */
+.bonus-lamp {
+    position: absolute;
+    z-index: 40;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    pointer-events: none;
+    user-select: none;
+    /* 消灯時（普段は暗い） */
+    background: radial-gradient(circle at 50% 45%, #1e293b 0%, #090d16 72%, #020617 100%);
+    border: 2px solid #334155;
+    color: rgba(148, 163, 184, 0.28);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+    transition: filter 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+@keyframes bonusLampGlow {
+    0%, 100% {
+        filter: brightness(1.06) drop-shadow(0 0 8px rgba(244, 63, 94, 0.95));
+        box-shadow: 0 0 14px rgba(244, 63, 94, 0.95), 0 0 26px rgba(250, 204, 21, 0.75), inset 0 0 10px rgba(255, 255, 255, 0.65);
+    }
+    50% {
+        filter: brightness(1.22) drop-shadow(0 0 14px rgba(250, 204, 21, 1));
+        box-shadow: 0 0 22px rgba(244, 63, 94, 1), 0 0 36px rgba(250, 204, 21, 0.95), inset 0 0 14px rgba(255, 255, 255, 0.85);
+    }
+}
+
+/* 点灯時（仮デザイン） */
+.bonus-lamp.is-lit {
+    background: radial-gradient(circle at 50% 45%, #fef08a 0%, #f43f5e 48%, #9f1239 92%);
+    border-color: #fef08a;
+    color: #ffffff;
+    text-shadow: 0 0 6px #fff, 0 0 12px #facc15;
+    animation: bonusLampGlow 0.9s ease-in-out infinite;
+}
+
+/* カスタム画像（bonus_lamp.png）読み込み時 */
+.bonus-lamp.has-custom-img {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: transparent !important;
+    animation: none;
+}
+.bonus-lamp.has-custom-img .custom-lamp-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    /* 消灯時：ストップボタン風に暗く落とす */
+    filter: grayscale(0.75) brightness(0.28) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.8));
+    transition: filter 0.16s ease;
+}
+.bonus-lamp.has-custom-img.is-lit .custom-lamp-img {
+    /* 点灯時：明るく発光 */
+    filter: brightness(1.2) drop-shadow(0 0 12px rgba(250, 204, 21, 1)) drop-shadow(0 0 22px rgba(244, 63, 94, 0.95));
+    animation: bonusLampImgPulse 0.9s ease-in-out infinite;
+}
+@keyframes bonusLampImgPulse {
+    0%, 100% { filter: brightness(1.12) drop-shadow(0 0 10px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 18px rgba(244, 63, 94, 0.85)); }
+    50%      { filter: brightness(1.28) drop-shadow(0 0 16px rgba(254, 240, 138, 1)) drop-shadow(0 0 28px rgba(244, 63, 94, 1)); }
+}
