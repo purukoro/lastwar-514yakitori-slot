@@ -11,6 +11,7 @@
 'assets/bg_suburbs.jpeg',
 'assets/bg_training.jpeg',
 'assets/btn_push_514.png',
+'assets/cabinet_skin.png',
 'assets/case.png',
 'assets/cutin_excl1.png',
 'assets/cutin_excl2.png',

@@ -3,23 +3,29 @@
 window.YSlot = window.YSlot || {};
 
 const CONFIG = window.YSlot.CONFIG = {
-    APP_MODE: 'DEV', // 公開時は 'PROD' に変更するとDEVツールバー・強制パネル・診断を自動非表示
+    APP_MODE: 'PROD', // 公開時は 'PROD' に変更するとDEVツールバー・強制パネル・診断を自動非表示
 
     LAYOUT: {
-        lcd:    { top: 11.2, left: 6.5,  width: 87.0, height: 30.5 },
-        reels:  { top: 43.2, left: 7.5,  width: 85.0, height: 28.2 },
-        ledCr:  { top: 72.8, left: 8.5,  width: 24.5, height: 4.0 },
-        ledPay: { top: 72.8, left: 67.0, width: 24.5, height: 4.0 },
-        btnBet: { top: 77.6, left: 11.0, width: 19.5, height: 5.4 },
-        btnPush:{ top: 73.0, left: 38.5, width: 23.0, height: 10.0 },
-        bonusLamp: { top: 77.6, left: 69.5, width: 19.5, height: 5.4 },
-        lever:  { top: 84.8, left: 8.0,  width: 15.5, height: 10.2 },
+        // 液晶（ケースの奥）
+        lcd:       { top: 27.0, left: 13.5, width: 73.0, height: 21.3 },
+        // リール（上端が金枠に隠れないよう少し下げて高さを調整）
+        reels:     { top: 49.3, left: 12.2, width: 75.6, height: 15.6 },
+        // クレジット・ペイアウトLED
+        ledCr:     { top: 67.3, left: 13.8, width: 21.4, height: 3.4 },
+        ledPay:    { top: 67.3, left: 65.2, width: 21.4, height: 3.4 },
+        // BET（枠内に収まるよう一回り縮小）・PUSH・BONUS告知ランプ
+        btnBet:    { top: 73.0, left: 15.6, width: 17.4, height: 3.0 },
+        btnPush:   { top: 68.0, left: 40.5, width: 19.5, height: 8.0 },
+        bonusLamp: { top: 72.6, left: 67.6, width: 16.6, height: 3.8 },
+        // レバー・ストップボタン3つ（右側の隙間を埋めるよう少し右へ補正）
+        lever:     { top: 79.55, left: 13.95, width: 12.5, height: 7.0 },
         stops: [
-            { top: 84.8, left: 29.0, width: 17.5, height: 11.2 },
-            { top: 84.8, left: 50.5, width: 17.5, height: 11.2 },
-            { top: 84.8, left: 72.0, width: 17.5, height: 11.2 }
+            { top: 79.1, left: 32.75, width: 14.0, height: 7.8 },
+            { top: 79.1, left: 51.25, width: 14.0, height: 7.8 },
+            { top: 79.1, left: 70.1, width: 14.0, height: 7.8 }
         ]
     },
+
 
     REEL_SPEED_CPS: 21.5,
     MAX_SLIP: 4,

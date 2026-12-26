@@ -556,6 +556,7 @@ window.YSlot.UI = (() => {
         updateLoadedList();
         renderReelStrips();
         MediaManager.applyHardwareAssets(els);
+        requestAnimationFrame(syncReelCellHeights); // ← この1行を追加（図柄を3コマフルサイズに再計算）
         MediaManager.renderDoorArtwork(els.doorLeft, els.doorRight);
         refreshStageVisuals();
         if (matched.length) showToast(`✅ ${matched.length}件読込：${matched.slice(0, 4).join(' / ')}${matched.length > 4 ? '…' : ''}`);
