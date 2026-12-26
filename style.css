@@ -574,12 +574,20 @@ body {
     box-shadow: inset 0 10px 16px rgba(0, 0, 0, 0.75);
 }
 
-/* ★リール内の図柄アイコンサイズ（ここでアイコンの大きさを調整できます） */
+/* ★リール内の図柄アイコンサイズ（バランス調整版） */
+#cabinetWrapper.has-skin .reel-cell {
+    padding: 2px;
+}
 #cabinetWrapper.has-skin .reel-cell img,
 #cabinetWrapper.has-skin .reel-cell svg {
-    width: 82%;
-    height: 82%;
+    width: 94%;
+    height: 94%;
     object-fit: contain;
+    transform: none;
+}
+#cabinetWrapper.has-skin .reel-window.is-fast-spin .reel-cell img,
+#cabinetWrapper.has-skin .reel-window.is-fast-spin .reel-cell svg {
+    transform: scaleY(1.16);
 }
 
 /* LED・BONUSランプ・BETボタン（スキンの奥に入れて枠内に綺麗に収める） */
