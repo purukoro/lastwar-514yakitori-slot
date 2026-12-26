@@ -290,7 +290,7 @@ window.YSlot.EventController = (() => {
             return { type: 'OYAKATA', hintFlag: 'WATERMELON' };
         }
         if (isRare) {
-            if (r < 0.30) return { type: 'OYAKATA', hintFlag: flag };
+            if (r < 0.45) return { type: 'OYAKATA', hintFlag: flag };
             if (r < 0.58) {
                 const colObj = CONFIG.SUPPLY_COLORS.find(c => c.flag === flag) || CONFIG.SUPPLY_COLORS[3];
                 return { type: 'SUPPLY', supplyCol: colObj.col };

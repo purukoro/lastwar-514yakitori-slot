@@ -12,6 +12,7 @@ const CONFIG = window.YSlot.CONFIG = {
         ledPay: { top: 72.8, left: 67.0, width: 24.5, height: 4.0 },
         btnBet: { top: 77.6, left: 11.0, width: 19.5, height: 5.4 },
         btnPush:{ top: 73.0, left: 38.5, width: 23.0, height: 10.0 },
+        bonusLamp: { top: 77.6, left: 69.5, width: 19.5, height: 5.4 },
         lever:  { top: 84.8, left: 8.0,  width: 15.5, height: 10.2 },
         stops: [
             { top: 84.8, left: 29.0, width: 17.5, height: 11.2 },
@@ -105,7 +106,7 @@ const CONFIG = window.YSlot.CONFIG = {
     },
     REEL_VOICE_KEYS: ['left', 'center', 'right'],
 
-    PBIG_PREMIER_PROB: 1 / 1000,
+    PBIG_PREMIER_PROB: 1 / 800,
     NAVI_ORDERS: [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],
     NORMAL_STAGES: ['SUBURBS', 'DESERT', 'SNOW'],
 
@@ -114,7 +115,7 @@ const CONFIG = window.YSlot.CONFIG = {
         DESERT:   { label: '🏜️ 砂漠ステージ（通常）',       cls: 'text-amber-300',   isNormal: true,  bgSlot: 'bg_desert',   bg: 'radial-gradient(circle at 50% 45%, #b45309 0%, #1c1917 78%)', bonusBoost: 1.05 },
         SNOW:     { label: '❄️ 雪国ステージ（通常）',       cls: 'text-sky-200',     isNormal: true,  bgSlot: 'bg_snow',     bg: 'radial-gradient(circle at 50% 45%, #0369a1 0%, #0f172a 78%)', bonusBoost: 1.1 },
         TRAINING: { label: '🔥 稽古ステージ（白花田部屋）', cls: 'text-yellow-300',  isNormal: false, bgSlot: 'bg_training', bg: 'radial-gradient(circle at 50% 45%, #9a3412 0%, #2b0f06 78%)', bonusBoost: 1.35, maxGames: 20 },
-       CZ:       { label: '✨ 覚醒アリサゾーン（CZ）',     cls: 'text-fuchsia-300', isNormal: false, bgSlot: 'bg_cz',       bg: 'radial-gradient(circle at 50% 45%, #86198f 0%, #2e1065 78%)', bonusBoost: 2.2, guaranteeGames: 20, fallReplayProb: 0.28, loopStartSec: 8.0 },
+        CZ:       { label: '✨ 覚醒アリサゾーン（CZ）',     cls: 'text-fuchsia-300', isNormal: false, bgSlot: 'bg_cz',       bg: 'radial-gradient(circle at 50% 45%, #86198f 0%, #2e1065 78%)', bonusBoost: 2.5, guaranteeGames: 20, fallReplayProb: 0.28, loopStartSec: 8.0 },
         ART:      { label: '👑 HAMER RUSH（ART）',          cls: 'text-yellow-200',  isNormal: false, bgSlot: 'bg_art',      bg: 'radial-gradient(circle at 50% 45%, #a16207 0%, #7f1d1d 78%)', bonusBoost: 1.2 }
     },
 
@@ -132,12 +133,12 @@ const CONFIG = window.YSlot.CONFIG = {
     },
 
     SETTINGS: {
-        1: { sbig: 1/1280, big: 1/560, reg: 1/620, bell: 1/8.8, replay: 1/7.3, cherry: 1/44, watermelon: 1/60, chance: 1/96, wmTraining: 0.22, trainToCz: 0.14, bonusToCz: 0.10 },
-        2: { sbig: 1/1180, big: 1/530, reg: 1/550, bell: 1/8.6, replay: 1/7.3, cherry: 1/43, watermelon: 1/58, chance: 1/92, wmTraining: 0.24, trainToCz: 0.15, bonusToCz: 0.12 },
-        3: { sbig: 1/1080, big: 1/500, reg: 1/530, bell: 1/8.4, replay: 1/7.3, cherry: 1/42, watermelon: 1/56, chance: 1/88, wmTraining: 0.26, trainToCz: 0.16, bonusToCz: 0.14 },
-        4: { sbig: 1/980,  big: 1/470, reg: 1/460, bell: 1/8.2, replay: 1/7.3, cherry: 1/41, watermelon: 1/54, chance: 1/84, wmTraining: 0.28, trainToCz: 0.18, bonusToCz: 0.18 },
-        5: { sbig: 1/840,  big: 1/440, reg: 1/450, bell: 1/8.0, replay: 1/7.3, cherry: 1/40, watermelon: 1/52, chance: 1/80, wmTraining: 0.30, trainToCz: 0.20, bonusToCz: 0.20 },
-        6: { sbig: 1/800,  big: 1/410, reg: 1/380, bell: 1/7.8, replay: 1/7.3, cherry: 1/38, watermelon: 1/48, chance: 1/76, wmTraining: 0.34, trainToCz: 0.22, bonusToCz: 0.24 }
+        1: { sbig: 1/750, big: 1/380, reg: 1/420, bell: 1/8.8, replay: 1/7.3, cherry: 1/30, watermelon: 1/36, chance: 1/68, wmTraining: 0.22, trainToCz: 0.14, bonusToCz: 0.10 },
+        2: { sbig: 1/690, big: 1/355, reg: 1/390, bell: 1/8.6, replay: 1/7.3, cherry: 1/29, watermelon: 1/35, chance: 1/65, wmTraining: 0.24, trainToCz: 0.15, bonusToCz: 0.12 },
+        3: { sbig: 1/630, big: 1/330, reg: 1/360, bell: 1/8.4, replay: 1/7.3, cherry: 1/28, watermelon: 1/34, chance: 1/63, wmTraining: 0.26, trainToCz: 0.16, bonusToCz: 0.14 },
+        4: { sbig: 1/580, big: 1/305, reg: 1/330, bell: 1/8.2, replay: 1/7.3, cherry: 1/27, watermelon: 1/32, chance: 1/60, wmTraining: 0.28, trainToCz: 0.18, bonusToCz: 0.18 },
+        5: { sbig: 1/530, big: 1/280, reg: 1/305, bell: 1/8.0, replay: 1/7.3, cherry: 1/26, watermelon: 1/31, chance: 1/58, wmTraining: 0.30, trainToCz: 0.20, bonusToCz: 0.20 },
+        6: { sbig: 1/480, big: 1/260, reg: 1/280, bell: 1/7.8, replay: 1/7.3, cherry: 1/25, watermelon: 1/30, chance: 1/55, wmTraining: 0.34, trainToCz: 0.22, bonusToCz: 0.24 }
     },
 
     FLAG_LABELS: {
@@ -167,6 +168,7 @@ const CONFIG = window.YSlot.CONFIG = {
         { id: 'stop_buttons',     label: '3連ストップ',  match: /^stop[_-]?(buttons?|btns?)$/i },
         { id: 'lever_btn',        label: '筐体レバー',   match: /^(hw[_-]?)?lever([_-]?(btn|button))?$/i },
         { id: 'bet_btn',          label: '筐体BET',      match: /^(hw[_-]?)?bet([_-]?(btn|button))?$/i },
+        { id: 'bonus_lamp',       label: 'BONUSランプ',  match: /^(bonus[_-]?lamp|lamp[_-]?bonus|gogo[_-]?lamp|kokuchi[_-]?lamp)$/i },
         { id: 'cabinet_skin',     label: '筐体スキン',   match: /^(cabinet|frame|skin)([_-]?(skin|bg|frame))?$/i },
         { id: 'bg_suburbs',       label: '郊外BG',       match: /^bg[_-]?(suburbs|normal)/i },
         { id: 'bg_desert',        label: '砂漠BG',       match: /^bg[_-]?desert/i },
@@ -181,7 +183,7 @@ const CONFIG = window.YSlot.CONFIG = {
         { id: 'pet',              label: '並走チワワ',   match: /^(pet|chihuahua|dog)$/i },
         { id: 'supply_boxes',     label: '補給物資',     match: /^supply/i },
         { id: 'oyakata_train',    label: '見守り親方',   match: /^oyakata[_-]?train/i },
-        { id: 'oyakata_hint',     label: '親方示唆',     match: /^oyakata[_-]?(hint|ask|start)/i },
+        { id: 'oyakata_hint',     label: '親方示唆',     match: /^oyakata[_-]?(hint|ask|start|normal)/i },
         { id: 'oyakata_win',      label: '親方成功',     match: /^oyakata[_-]?(win|ok|success)/i },
         { id: 'oyakata_fail',     label: '親方失敗',     match: /^oyakata[_-]?(fail|miss|sad)/i },
         { id: 'oyakata',          label: '親方シート',   match: /^oyakata$/i },

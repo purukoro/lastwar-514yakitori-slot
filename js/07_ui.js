@@ -126,6 +126,7 @@ window.YSlot.UI = (() => {
         }
 
         els.btnPush.classList.toggle('push-ready', DoorController.isWaitingPush());
+        if (els.bonusLamp) els.bonusLamp.classList.toggle('is-lit', Boolean(st.carriedBonus) && !st.pbigFreeze);
         els.btnLever.classList.toggle('lever-ready', DoorController.isWaitingLever() || moviePhase === 'GET_READY' || moviePhase === 'END_READY');
         renderNaviUI();
         refreshStopButtons();
@@ -514,7 +515,7 @@ window.YSlot.UI = (() => {
         const setR = (el, r) => Object.assign(el.style, { top: r.top + '%', left: r.left + '%', width: r.width + '%', height: r.height + '%' });
         const L = CONFIG.LAYOUT;
         setR(els.lcdArea, L.lcd); setR(els.reelsArea, L.reels); setR(els.ledCr, L.ledCr); setR(els.ledPay, L.ledPay);
-        setR(els.btnBet, L.btnBet); setR(els.btnPush, L.btnPush); setR(els.btnLever, L.lever);
+        setR(els.btnBet, L.btnBet); setR(els.btnPush, L.btnPush); setR(els.bonusLamp, L.bonusLamp); setR(els.btnLever, L.lever);
         L.stops.forEach((r, i) => setR(els.stopBtns[i], r));
         syncReelCellHeights();
     }
@@ -773,7 +774,7 @@ window.YSlot.UI = (() => {
             reelsArea: $('reelsArea'), flashOverlay: $('reelFlashOverlay'),
             reelWins: [$('reelWin0'), $('reelWin1'), $('reelWin2')],
             reelStrips: [$('reelStrip0'), $('reelStrip1'), $('reelStrip2')],
-            ledCr: $('ledCredit'), ledPay: $('ledPayout'), btnBet: $('btnBet'), btnPush: $('btnPush'), btnLever: $('btnLever'),
+            ledCr: $('ledCredit'), ledPay: $('ledPayout'), btnBet: $('btnBet'), btnPush: $('btnPush'), bonusLamp: $('bonusLamp'), btnLever: $('btnLever'),
             stopBtns: [$('btnStop0'), $('btnStop1'), $('btnStop2')],
             dispBig: $('dispBig'), dispReg: $('dispReg'), dispGames: $('dispGames'), dispMedals: $('dispMedals'), dispPayout: $('dispPayout'),
             stageLamp: $('stageLamp'), waitLamp: $('waitLamp'), statusMsg: $('statusMsg'),

@@ -327,7 +327,7 @@ window.YSlot.SlotEngine = (() => {
             if (state.stage === 'TRAINING' && !state.carriedBonus) {
                 if (state.sumoBattle.active) {
                     sumoStart = true; // 継続中：次GレバーONで再び sumo_start
-                } else if (opts.forceSumo || flag === 'CHANCE' || flag === 'WATERMELON' || flag === 'CHERRY') {
+                } else if (opts.forceSumo || state.currentFlag === 'CHANCE' || state.currentFlag === 'WATERMELON' || state.currentFlag === 'CHERRY') {
                     const stCfg = CONFIG.SETTINGS[state.setting] || CONFIG.SETTINGS[6];
                     const win = Math.random() < Math.min(0.65, stCfg.trainToCz * 2.2);
                     state.sumoBattle = { active: true, round: 0, maxRounds: 4, willWin: win };

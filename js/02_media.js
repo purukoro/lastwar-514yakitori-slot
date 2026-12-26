@@ -257,6 +257,17 @@ window.YSlot.MediaManager = (() => {
         setBtnImage(els.btnLever, store.lever_btn ? store.lever_btn.url : null, 'LEVER');
         setBtnImage(els.btnBet, store.bet_btn ? store.bet_btn.url : null, 'BET');
 
+        if (els.bonusLamp) {
+            const lampUrl = store.bonus_lamp && !store.bonus_lamp.isVideo && !store.bonus_lamp.isAudio ? store.bonus_lamp.url : null;
+            if (lampUrl) {
+                els.bonusLamp.classList.add('has-custom-img');
+                els.bonusLamp.innerHTML = `<img src="${lampUrl}" class="custom-lamp-img" alt="BONUS">`;
+            } else {
+                els.bonusLamp.classList.remove('has-custom-img');
+                els.bonusLamp.textContent = 'BONUS';
+            }
+        }
+
         const stopLabels = ['左', '中', '右'];
         els.stopBtns.forEach((btn, i) => {
             const url = getSpriteUrl('stop_buttons', i, 0);
