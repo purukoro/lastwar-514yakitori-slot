@@ -637,3 +637,10 @@ body {
     color: #fde047;
     font-size: 9px;
 }
+
+/* 液晶ムービー・動画背景の上下切れ防止（枠ピッタリ） */
+#lcdMovieLayer video,
+#lcdBgLayer video.bg-media,
+#lcdPremierLayer video {
+    object-fit: fill !important;
+}
